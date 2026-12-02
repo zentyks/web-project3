@@ -1,0 +1,193 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: #ffffff;
+}
+
+.converter {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px;
+  background: #1b2935;
+  border: 1px solid #30414e;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  background: #c6f36b;
+  color: #101820;
+  font-size: 30px;
+}
+
+h1 {
+  font-size: 29px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.subtitle {
+  color: #91a1ae;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  color: #b4c1ca;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #394b58;
+  border-radius: 12px;
+  outline: none;
+  background: #253643;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+input:focus,
+select:focus {
+  border-color: #c6f36b;
+}
+
+.currency-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 45px minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.swap {
+  width: 45px;
+  height: 48px;
+  border: 1px solid #50614a;
+  border-radius: 12px;
+  background: #344535;
+  color: #c6f36b;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.swap:hover {
+  background: #c6f36b;
+  color: #101820;
+}
+
+.convert {
+  width: 100%;
+  margin-top: 25px;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #c6f36b;
+  color: #101820;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.convert:hover {
+  background: #d7ff8a;
+  transform: translateY(-2px);
+}
+
+.convert:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.result {
+  margin-top: 28px;
+  padding: 25px 18px;
+  border: 1px solid #405344;
+  border-radius: 16px;
+  background: #22332e;
+  text-align: center;
+}
+
+.result-label {
+  margin-bottom: 12px;
+  color: #a7b6ac;
+  font-size: 13px;
+}
+
+.result-value {
+  color: #c6f36b;
+  font-size: clamp(27px, 7vw, 36px);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.rate-info {
+  margin-top: 12px;
+  color: #a7b6ac;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.status {
+  min-height: 18px;
+  margin-top: 12px;
+  color: #ff7777;
+  text-align: center;
+  font-size: 13px;
+}
+
+.source {
+  margin-top: 20px;
+  color: #71818d;
+  text-align: center;
+  font-size: 11px;
+}
+
+@media (max-width: 420px) {
+  .converter {
+    padding: 24px 18px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .currency-row {
+    grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .swap {
+    width: 38px;
+  }
+
+  select {
+    padding: 12px 6px;
+    font-size: 13px;
+  }
+}

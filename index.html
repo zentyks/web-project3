@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter</title>
+  <link rel="icon" href="con.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="converter">
+    <div class="icon">⇄</div>
+
+    <h1>Currency Converter</h1>
+    <p class="subtitle">Convert currencies using exchange rates.</p>
+
+    <form id="converterForm">
+      <label for="amount">Amount</label>
+      <input
+        id="amount"
+        type="number"
+        min="0"
+        step="any"
+        value="1"
+        required
+      >
+
+      <div class="currency-row">
+        <div>
+          <label for="fromCurrency">From</label>
+          <select id="fromCurrency">
+            <option value="USD" selected>USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="KGS">KGS</option>
+            <option value="RUB">RUB</option>
+            <option value="KZT">KZT</option>
+            <option value="JPY">JPY</option>
+            <option value="CNY">CNY</option>
+            <option value="TRY">TRY</option>
+            <option value="INR">INR</option>
+            <option value="CAD">CAD</option>
+            <option value="AUD">AUD</option>
+          </select>
+        </div>
+
+        <button type="button" id="swapBtn" class="swap">
+          ⇄
+        </button>
+
+        <div>
+          <label for="toCurrency">To</label>
+          <select id="toCurrency">
+            <option value="USD">USD</option>
+            <option value="EUR" selected>EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="KGS">KGS</option>
+            <option value="RUB">RUB</option>
+            <option value="KZT">KZT</option>
+            <option value="JPY">JPY</option>
+            <option value="CNY">CNY</option>
+            <option value="TRY">TRY</option>
+            <option value="INR">INR</option>
+            <option value="CAD">CAD</option>
+            <option value="AUD">AUD</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" id="convertBtn" class="convert">
+        Convert
+      </button>
+    </form>
+
+    <section class="result">
+      <p class="result-label">Converted amount</p>
+      <p id="resultValue" class="result-value">—</p>
+      <p id="rateInfo" class="rate-info">
+        Enter an amount and press Convert.
+      </p>
+    </section>
+
+    <p id="status" class="status"></p>
+
+    <p class="source">
+      Exchange rates by Frankfurter API
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
