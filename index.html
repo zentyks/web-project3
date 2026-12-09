@@ -9,10 +9,15 @@
 </head>
 <body>
   <main class="converter">
-    <div class="icon">⇄</div>
+    <div class="top-bar">
+      <div class="icon">⇄</div>
+      <button type="button" id="toggleCalcBtn" class="calc-toggle" title="Open Calculator">
+        🧮 Calculator
+      </button>
+    </div>
 
     <h1>Currency Converter</h1>
-    <p class="subtitle">Convert currencies using exchange rates.</p>
+    <p class="subtitle">Convert currencies using live exchange rates.</p>
 
     <form id="converterForm">
       <label for="amount">Amount</label>
@@ -25,44 +30,56 @@
         required
       >
 
+      <!-- Встроенный калькулятор (скрыт по умолчанию) -->
+      <section id="calculatorBox" class="calculator hidden">
+        <div class="calc-screen">
+          <div id="calcExpression" class="calc-expression"></div>
+          <div id="calcDisplay" class="calc-display">0</div>
+        </div>
+
+        <div class="calc-grid">
+          <button type="button" class="calc-btn action" data-action="clear">C</button>
+          <button type="button" class="calc-btn action" data-action="back">⌫</button>
+          <button type="button" class="calc-btn op" data-value="/">÷</button>
+          <button type="button" class="calc-btn op" data-value="*">×</button>
+
+          <button type="button" class="calc-btn" data-value="7">7</button>
+          <button type="button" class="calc-btn" data-value="8">8</button>
+          <button type="button" class="calc-btn" data-value="9">9</button>
+          <button type="button" class="calc-btn op" data-value="-">−</button>
+
+          <button type="button" class="calc-btn" data-value="4">4</button>
+          <button type="button" class="calc-btn" data-value="5">5</button>
+          <button type="button" class="calc-btn" data-value="6">6</button>
+          <button type="button" class="calc-btn op" data-value="+">+</button>
+
+          <button type="button" class="calc-btn" data-value="1">1</button>
+          <button type="button" class="calc-btn" data-value="2">2</button>
+          <button type="button" class="calc-btn" data-value="3">3</button>
+          <button type="button" class="calc-btn equals" data-action="equals">=</button>
+
+          <button type="button" class="calc-btn zero" data-value="0">0</button>
+          <button type="button" class="calc-btn" data-value=".">.</button>
+          <button type="button" class="calc-btn use-btn" data-action="use">Use ↵</button>
+        </div>
+      </section>
+
       <div class="currency-row">
         <div>
           <label for="fromCurrency">From</label>
-          <select id="fromCurrency">
-            <option value="USD" selected>USD</option>
-            <option value="EUR">EUR</option>
-            <option value="GBP">GBP</option>
-            <option value="KGS">KGS</option>
-            <option value="RUB">RUB</option>
-            <option value="KZT">KZT</option>
-            <option value="JPY">JPY</option>
-            <option value="CNY">CNY</option>
-            <option value="TRY">TRY</option>
-            <option value="INR">INR</option>
-            <option value="CAD">CAD</option>
-            <option value="AUD">AUD</option>
+          <select id="fromCurrency" disabled>
+            <option>Loading...</option>
           </select>
         </div>
 
-        <button type="button" id="swapBtn" class="swap">
+        <button type="button" id="swapBtn" class="swap" title="Swap currencies">
           ⇄
         </button>
 
         <div>
           <label for="toCurrency">To</label>
-          <select id="toCurrency">
-            <option value="USD">USD</option>
-            <option value="EUR" selected>EUR</option>
-            <option value="GBP">GBP</option>
-            <option value="KGS">KGS</option>
-            <option value="RUB">RUB</option>
-            <option value="KZT">KZT</option>
-            <option value="JPY">JPY</option>
-            <option value="CNY">CNY</option>
-            <option value="TRY">TRY</option>
-            <option value="INR">INR</option>
-            <option value="CAD">CAD</option>
-            <option value="AUD">AUD</option>
+          <select id="toCurrency" disabled>
+            <option>Loading...</option>
           </select>
         </div>
       </div>
@@ -81,6 +98,16 @@
     </section>
 
     <p id="status" class="status"></p>
+
+    <section class="history-section">
+      <div class="history-header">
+        <h2>Recent History</h2>
+        <button type="button" id="clearHistoryBtn" class="clear-btn">Clear</button>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="history-empty">No conversions yet.</li>
+      </ul>
+    </section>
 
     <p class="source">
       Exchange rates by Frankfurter API
