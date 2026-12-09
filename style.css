@@ -25,16 +25,41 @@ body {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
 .icon {
   width: 55px;
   height: 55px;
   display: grid;
   place-items: center;
-  margin-bottom: 24px;
   border-radius: 16px;
   background: #c6f36b;
   color: #101820;
   font-size: 30px;
+}
+
+.calc-toggle {
+  padding: 10px 14px;
+  border: 1px solid #394b58;
+  border-radius: 12px;
+  background: #253643;
+  color: #c6f36b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.calc-toggle:hover,
+.calc-toggle.active {
+  background: #c6f36b;
+  color: #101820;
+  border-color: #c6f36b;
 }
 
 h1 {
@@ -67,12 +92,99 @@ select {
   outline: none;
   background: #253643;
   color: #ffffff;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 input:focus,
 select:focus {
   border-color: #c6f36b;
+}
+
+/* Встроенный калькулятор */
+.calculator {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #394b58;
+  border-radius: 16px;
+  background: #15212b;
+}
+
+.calculator.hidden {
+  display: none;
+}
+
+.calc-screen {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #101820;
+  text-align: right;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.calc-expression {
+  color: #71818d;
+  font-size: 12px;
+  min-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.calc-display {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.calc-btn {
+  padding: 12px 6px;
+  border: 1px solid #30414e;
+  border-radius: 10px;
+  background: #253643;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.calc-btn:hover {
+  background: #304555;
+}
+
+.calc-btn.op {
+  color: #c6f36b;
+}
+
+.calc-btn.action {
+  color: #ff8f8f;
+}
+
+.calc-btn.equals {
+  background: #344535;
+  border-color: #50614a;
+  color: #c6f36b;
+}
+
+.calc-btn.use-btn {
+  background: #c6f36b;
+  border-color: #c6f36b;
+  color: #101820;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.calc-btn.use-btn:hover {
+  background: #d7ff8a;
 }
 
 .currency-row {
@@ -159,6 +271,85 @@ select:focus {
   color: #ff7777;
   text-align: center;
   font-size: 13px;
+}
+
+/* История конвертаций */
+.history-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #30414e;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.history-header h2 {
+  font-size: 14px;
+  color: #b4c1ca;
+  font-weight: 600;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 1px solid #394b58;
+  color: #91a1ae;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.clear-btn:hover {
+  border-color: #ff7777;
+  color: #ff7777;
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #253643;
+  border: 1px solid #30414e;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.history-item:hover {
+  border-color: #c6f36b;
+}
+
+.history-pair {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.history-date {
+  color: #71818d;
+  font-size: 11px;
+}
+
+.history-empty {
+  color: #71818d;
+  font-size: 13px;
+  text-align: center;
+  padding: 10px 0;
 }
 
 .source {
